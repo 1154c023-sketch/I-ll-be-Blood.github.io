@@ -74,23 +74,19 @@ header {
 
 /* 左側 LOGO 預留區 */
 .logo-area {
-    width: 210px;
-    height: 48px;
+    width: 220px;
+    height: 64px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    border: 1px dashed rgba(255, 23, 63, 0.7);
-    color: var(--red);
-    font: 10px 'Press Start 2P', monospace;
-    letter-spacing: 1px;
-    text-shadow: 0 0 12px var(--red);
+    justify-content: flex-start;
     flex-shrink: 0;
 }
 
 .logo-area img {
-    max-width: 100%;
-    max-height: 100%;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
+    object-position: left center;
 }
 
 /* 右側導覽 */
@@ -728,8 +724,8 @@ footer {
     }
 
     .logo-area {
-        width: 165px;
-        font-size: 8px;
+        width: 180px;
+        height: 54px;
     }
 
     nav {
@@ -762,8 +758,7 @@ footer {
 
     .logo-area {
         width: 145px;
-        height: 40px;
-        font-size: 7px;
+        height: 46px;
     }
 
     .menu-button {
@@ -877,21 +872,16 @@ footer {
 
 <!-- HEADER -->
 <header>
-    <!-- 將來可以把這個區域換成自己的 LOGO 圖片 -->
-
-    <button
-        class="menu-button"
-        id="menuButton"
-        aria-expanded="false"
-        aria-controls="mainNav">
+    <a class="logo-area" href="index.html" aria-label="I'll be Blood 首頁">
+        <img src="LOGO.png" alt="I'll be Blood 遊戲 Logo">
+    </a>
+    <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="mainNav">
         MENU ☰
     </button>
-
     <nav id="mainNav">
-        <a href="#home">首頁</a>
-        <a href="#story">故事簡介</a>
-        <a href="#gameplay">遊戲玩法</a>
-        <a href="#world">世界觀</a>
+        <a href="index.html" class="active">首頁</a>
+        <a href="gameplay.html">玩法</a>
+        <a href="character.html">角色</a>
     </nav>
 </header>
 
@@ -976,58 +966,7 @@ footer {
         </div>
     </section>
 
-    <!-- 第三區：遊戲玩法介紹 -->
-    <section class="gameplay" id="gameplay">
 
-        <div class="gameplay-intro">
-            <div class="section-label">
-                02 // GAMEPLAY
-            </div>
-
-            <h2 class="section-title">
-                遊戲<span>玩法介紹</span>
-            </h2>
-
-            <p class="section-text">
-                探索城市、面對危機，利用各種能力與策略，完成您的復仇。
-                
-            </p>
-        </div>
-
-        <div class="gameplay-grid">
-
-            <article class="game-card">
-                <span class="game-number">001</span>
-                <div class="game-icon">▦</div>
-                <h3>戰鬥系統</h3>
-                <p>
-                    面對不同敵人與危險，
-                    運用戰術、武器與技巧<br>，
-                    在戰鬥中尋找突破口。
-                </p>
-            </article>
-
-            <article class="game-card">
-                <span class="game-number">002</span>
-                <div class="game-icon">⌘</div>
-                <h3>能力覺醒</h3>
-                <p>身為德古拉的後裔擁有著強大的暗魔法和血魔法，
-                在天賦樹上能解鎖各式各樣的能力用來對<br>
-                付敵人。
-                </p>
-            </article>
-
-            <article class="game-card">
-                <span class="game-number">003</span>
-                <div class="game-icon">◈</div>
-                <h3>改造武器</h3>
-                <p>將主武器左輪升級，
-                讓其擁有更強大的功能。
-                </p>
-            </article>
-
-        </div>
-    </section>
 
     <!-- 第四區：世界觀介紹 -->
     <section class="world" id="world">
@@ -1049,7 +988,7 @@ footer {
 
                 <div class="world-copy">
                     <div class="section-label">
-                        03 // WORLD
+                        02 // WORLD
                     </div>
 
                     <h2 class="section-title">
@@ -1097,36 +1036,8 @@ mainNav.querySelectorAll('a').forEach(link => {
     });
 });
 
-// 導覽列依照目前所在區塊顯示狀態
-const sections = document.querySelectorAll(
-    'main section[id]'
-);
-
-const navLinks = mainNav.querySelectorAll('a');
-
-const sectionObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            navLinks.forEach(link => {
-                const isActive =
-                    link.getAttribute('href') ===
-                    '#' + entry.target.id;
-
-                link.classList.toggle('active', isActive);
-            });
-        }
-    });
-}, {
-    rootMargin: '-25% 0px -60% 0px'
-});
-
-sections.forEach(section => {
-    sectionObserver.observe(section);
-});
+// 首頁導覽使用一般網頁連結，不需要區塊追蹤。
 </script>
-
-</body>
-</html>
 
 </body>
 </html>
